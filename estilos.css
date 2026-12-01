@@ -24,12 +24,19 @@ body {
     color: var(--color-texto);
     margin: 0;
     background-color: var(--color-fondo);
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar contenido"
+        "footer footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 250px 1fr;
+    gap: var(--espaciado-grande);
 }
 
 .header {
+    grid-area: header;
     background-color: var(--color-secundario);
     padding: 40px var(--espaciado-grande);
     color: var(--color-blanco);
@@ -55,22 +62,20 @@ body {
 
 
 .contenedor-layout {
-    display: flex;
-    flex: 1; /* Hace que este contenedor crezca y empuje el footer al fondo */
-    width: 100%;
-    box-sizing: border-box;
+    display: contents; /* Permite que .sidebar y .main participen directo en el grid del body */
 }
 
 .main {
+    grid-area: contenido;
     display: flex;
     flex-direction: column;
-    flex: 1; /* Ocupa todo el ancho restante al lado del sidebar */
     background-color: var(--color-fondo);
     padding: 20px;
     box-sizing: border-box;
 }
 
 .footer {
+    grid-area: footer;
     background-color: var(--color-secundario);
     color: var(--color-blanco);
     padding: 25px var(--espaciado-grande);
