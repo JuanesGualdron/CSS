@@ -63,3 +63,23 @@ Catálogo web monolítico desarrollado con HTML5 y CSS3, aplicando el modelo de 
 1. **Control global del pie de página:** Aplicar `min-height: 100vh` y `flex-direction: column` al contenedor global (`body`) fue fundamental para obligar a la vista a ocupar siempre el 100% del alto de la pantalla. Esto permite que el contenedor central (`.contenedor-layout` con `flex: 1`) absorba el espacio disponible y empuje de manera natural y limpia el pie de página hacia el fondo, sin importar cuánto contenido tenga el catálogo.
 2. **Optimización con `gap` frente a márgenes tradicionales:** La propiedad `gap` reemplazó por completo el uso excesivo de márgenes laterales (`margin-right`) y trucos de comentarios HTML para eliminar espacios fantasma de `inline-block` en los menús de navegación, el panel lateral y la cuadrícula de productos. Al vincular `gap` directamente con las Custom Properties (`--espaciado-medio`, `--espaciado-grande`), el espaciado se volvió uniforme y centralizado.
 3. **Resistencia y elasticidad en las tarjetas de producto:** Combinar la metodología BEM, las Custom Properties y Flexbox permitió construir tarjetas simétricas y adaptables. Al aplicar `display: flex; flex-direction: column;` en `.card` y `flex-grow: 1` en `.card__description`, la descripción actúa como un resorte invisible que absorbe las diferencias de longitud en los textos, garantizando que el precio y el botón de compra (`.btn` con `align-self: flex-start`) queden siempre alineados milimétricamente en la zona inferior.
+
+## Hallazgos: Arquitectura con CSS Grid
+
+### 1. Por qué usar CSS Grid en el layout principal
+CSS Grid permite organizar el diseño de la página en filas y columnas de forma bidimensional, controlando a la vez el eje horizontal y el vertical. En el contenedor principal (`body`), esto facilita estructurar las zonas generales de la tienda y repartir el espacio disponible sin depender de trucos de flotación ni márgenes forzados.
+
+### 2. Ventaja de `grid-template-areas` y `grid-area`
+Definir `grid-template-areas` con nombres claros (`header`, `sidebar`, `contenido`, `footer`) y asignar cada bloque con `grid-area` hace que el mapa visual del layout sea fácil de leer y mantener. Si cambia el tamaño de pantalla o la distribución del diseño, se reajusta la cuadrícula desde CSS sin tener que modificar el orden de las etiquetas en el HTML.
+
+### 3. Columnas y filas flexibles (`fr`, `minmax`, `auto`) y separación con `gap`
+Combinar unidades como `1fr`, `minmax(...)` y `auto` permite que las columnas y filas se adapten al espacio real disponible y al alto de su contenido, reduciendo el riesgo de cortes o desbordes. A su vez, `gap` separa los bloques de manera uniforme sin añadir márgenes externos irregulares en los bordes.
+
+## Hallazgos: Mobile First, Media Queries
+
+### 1. Por qué la etiqueta `viewport` es clave en el diseño responsivo
+La etiqueta `<meta name="viewport" content="width=device-width, initial-scale=1.0">` permite que el navegador del teléfono use el ancho real de la pantalla en lugar de simular una vista alejada de escritorio. Sin ella, el celular reduce o escala el diseño como si fuera un monitor grande, haciendo que los textos y controles se vean diminutos o obligando a hacer zoom y desplazamiento manual.
+
+### 2. Diferencia en rendimiento (CPU y red) entre `min-width` (Mobile First) y `max-width` (Desktop First)
+Trabajar con `Mobile First` (`min-width`) parte de estilos base ligeros pensados primero para pantallas pequeñas y suma reglas de expansión solo cuando el ancho de la pantalla lo requiere. En cambio, `Desktop First` (`max-width`) suele cargar o declarar primero estructuras más pesadas para pantallas amplias y luego obliga al navegador a sobrescribir o anular reglas al bajar el tamaño, lo que implica más trabajo de cálculo de estilos y layout en dispositivos móviles con menor capacidad de CPU o menor ancho de banda.
+
